@@ -53,7 +53,7 @@ int main() {
         }
     } catch (std::invalid_argument) {
         std::cout << "The base and height of the triangle"
-        << "must be a valid number";
+        << " must be valid numbers";
         std::cout << "\n";
     }
 }
