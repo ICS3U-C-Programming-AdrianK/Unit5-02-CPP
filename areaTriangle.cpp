@@ -5,6 +5,7 @@
 // of a triangle, calculates its area and then displays
 // the result to the user.
 #include <iostream>
+#include <string>
 
 void CalcArea(float base , float height) {
     // Calculate the area of the triangle
@@ -18,28 +19,41 @@ int main() {
     // define variables
     float baseFromUser;
     float heightFromUser;
+    std::string baseAsStr;
+    std::string heightAsStr;
 
     // Get the base of the triangle from user
     std::cout << "Enter the base of the triangle(m) : ";
-    std::cin >> baseFromUser;
+    std::cin >> baseAsStr;
 
     // Get the height of the triangle from user
     std::cout << "Enter the height of the triangle(m) : ";
-    std::cin >> heightFromUser;
+    std::cin >> heightAsStr;
 
-    // set a condition if user enter a negative height value
-    if (heightFromUser > 0) {
-        // # Set a condition if user enter a negative base value
-        if (baseFromUser > 0) {
-            // call function CalcArea(float base , float height)
-            CalcArea(baseFromUser, heightFromUser);
+    try {
+        // cast the height from string to a float
+        heightFromUser = std::stof(heightAsStr);
+        // cast the base from a string to a float
+        baseFromUser = std::stof(baseAsStr);
 
+        // set a condition if user enter a negative height value
+        if (heightFromUser > 0) {
+            // # Set a condition if user enter a negative base value
+            if (baseFromUser > 0) {
+                // call function CalcArea(float base , float height)
+                CalcArea(baseFromUser, heightFromUser);
+
+            } else {
+                std::cout <<"The base of the triangle must be greater than 0";
+                std::cout << "\n";
+            }
         } else {
-            std::cout <<"The base of the triangle must be greater than 0";
+            std::cout << "The height of the triangle must be greater than 0";
             std::cout << "\n";
         }
-    } else {
-        std::cout << "The height of the triangle must be greater than 0";
+    } catch (std::invalid_argument) {
+        std::cout << "The base and height of the triangle"
+        << "must be a valid number";
         std::cout << "\n";
     }
 }
